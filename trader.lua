@@ -55,6 +55,10 @@ Monisette's menus (2026-10-28, Bagua Tunic, Mitaines and Pants -> +1):
   387 talked to while she is working on it ("still reconditioning"). Ended with 0.
   393 talked to after the day change. Param 1 is the finished item. Option 0 takes it.
   386 the same for an Empyrean piece (Locke's Chass. Tricorne, 2026-10-28); option 0 assumed to take it too.
+  401 after a trade of a piece the character hasn't unlocked: she stores the Rem's Tales and leaves the rest with you.
+      Params, one byte each: tales stored, total she now holds, chapter - 1. Logged 2026-12-26 (Geomancy Galero, fixed
+      by picking "Just wanted to chat" with Sagheera) and 2026-12-27 (Bagua Tunic, fixed by
+      starting Dynamis, then talking to Sagheera with the Tunic on; the vial alone was not enough). Reforge says so and stops.
 
 Aurix's menus (2026-10-28, Bagua Mitaines +1 -> +2). He is a "???", so he is found by id, not name.
   3007 talked to when he has nothing finished: "do ya wanna see the list?". Param 1 is 0 when he holds nothing
@@ -106,6 +110,13 @@ local BEADS = {day1 = A.beads.day1, day2 = A.beads.day2, trade = upgrades.artifa
 local INSTANT = {day1 = A.instant.day1, day2 = A.instant.day2, trade = upgrades.artifact2.instant}
 -- Monisette
 local M_IDLE, M_TRADE, M_BUSY = 385, 388, 387
+local M_STORED = 401 -- she stored the tales instead of taking the piece: not unlocked for this character
+-- What unlocks each kind at Monisette, from BG Wiki
+local M_UNLOCK = {
+    artifact = "Artifact needs Promathia 7-5 done, then talk to Sagheera and pick 'Just wanted to chat'.",
+    relic = 'Relic needs Dynamis started and Promathia 3-5 done, then talk to Sagheera while wearing a relic piece (take it off again after).',
+    empyrean = "Empyrean +1 needs the title from that slot's Vagary boss.",
+}
 local M_COLLECT = {[393] = true, [386] = true} -- 393 for Relic (Bagua), 386 for Empyrean (Chasseur's)
 local M_OPTION = 0 -- every Monisette conversation Reforge answers ends with 0
 -- Aurix
@@ -755,11 +766,16 @@ local function decide_coelestrox(t, menu, params)
         menu)
 end
 
--- Monisette: picks the answer to her menu, or nil and why it won't answer
+-- Monisette: picks the answer to her menu, or nil and why it won't answer (or nil, nil and what the player has to do)
 local function decide_monisette(t, menu, params)
     local e = t.entry
     local result = param(params, 1)
     if t.kind == 'trade' then
+        if menu == M_STORED then
+            local p = ctx.classify(e.piece)
+            return nil, nil, string.format("Monisette didn't take %s: she stored the Rem's Tales instead, and you keep "
+                .. "the rest. This character probably hasn't unlocked it. %s", piece_name(e), p and M_UNLOCK[p.kind] or '')
+        end
         if menu ~= M_TRADE then
             return nil, string.format('Monisette replied with menu %d offering %s for %s; expected menu %d.',
                 menu, item_name(result), item_name(param(params, 4)), M_TRADE)
@@ -877,7 +893,13 @@ function M.incoming(id, data)
 
     local params = p['Menu Parameters'] or ''
     local decide = DECIDE[t.npc]
-    local answer, why = decide(t, p['Menu ID'], params)
+    local answer, why, todo = decide(t, p['Menu ID'], params)
+    if todo then
+        -- a menu Reforge knows, but only the player can sort out: stop, sending nothing more
+        running = false
+        say('Reforge: ' .. todo .. ' Reforge has stopped.', ctx.RED)
+        return
+    end
     if not answer then
         -- not one Reforge knows: log it, say so and stop, sending nothing more
         log_menu(t.npc, p['Menu ID'], params)

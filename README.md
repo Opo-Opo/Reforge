@@ -22,6 +22,12 @@ Put the pieces you want upgraded in your inventory, stand by the NPC and `//frg 
 | Aurix ("???") | Ru'Lude Gardens | Relic +1 → +2, +2 → +3 |
 | Ruspix | Leafallia | Empyrean +1 → +2, +2 → +3 |
 
+Each character has to unlock Monisette's upgrades first. Until then she stores the Rem's Tales from the trade and leaves you the rest, and Reforge tells you so and stops. According to BG Wiki:
+
+- **Artifact:** finish the Promathia mission The Warrior's Path, then talk to Sagheera (next to Monisette) and pick "Just wanted to chat".
+- **Relic:** start the Dynamis quest line, finish the Promathia mission Darkness Named, then talk to Sagheera while wearing a relic piece and ask about relic restoration. Take the piece off again before `//frg start`.
+- **Empyrean +1:** earn the title from that slot's Vagary boss.
+
 | Command | What it does |
 |---|---|
 | `//frg start` | Upgrade, one at a time, every piece in inventory whose materials you have |
