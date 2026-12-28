@@ -275,6 +275,7 @@ upgrades.empyrean1 = {
     chapter = {head = 6, body = 7, hands = 8, legs = 9, feet = 10},
     memories = {head = 15, body = 25, hands = 15, legs = 20, feet = 15}, -- Etched Memory
     slot_item = {head = 'Defiant Sweat', body = 'Dark Matter', hands = 'Macuil Horn', legs = 'Tartarian Chain', feet = 'Plovid Effluvium'},
+    boss = {head = 'Palloritus', body = 'Plouton', hands = 'Putraxia', legs = 'Perfidien', feet = 'Rancibus'}, -- Vagary
     note = "Needs The Truth Beckons, and the slot's Vagary boss beaten "
         .. '(head Palloritus, body Plouton, hands Putraxia, legs Perfidien, feet Rancibus).',
 }

@@ -26,7 +26,7 @@ Each character has to unlock Monisette's upgrades first. Until then she stores t
 
 - **Artifact:** finish the Promathia mission The Warrior's Path, then talk to Sagheera (next to Monisette) and pick "Just wanted to chat".
 - **Relic:** start the Dynamis quest line, finish the Promathia mission Darkness Named, then talk to Sagheera while wearing a relic piece and ask about relic restoration. Take the piece off again before `//frg start`.
-- **Empyrean +1:** earn the title from that slot's Vagary boss.
+- **Empyrean +1:** finish the quest The Truth Beckons and beat that slot's Vagary boss: Palloritus (head), Plouton (body), Putraxia (hands), Perfidien (legs), Rancibus (feet).
 
 | Command | What it does |
 |---|---|

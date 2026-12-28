@@ -58,7 +58,8 @@ Monisette's menus (2026-10-28, Bagua Tunic, Mitaines and Pants -> +1):
   401 after a trade of a piece the character hasn't unlocked: she stores the Rem's Tales and leaves the rest with you.
       Params, one byte each: tales stored, total she now holds, chapter - 1. Logged 2026-12-26 (Geomancy Galero, fixed
       by picking "Just wanted to chat" with Sagheera) and 2026-12-27 (Bagua Tunic, fixed by
-      starting Dynamis, then talking to Sagheera with the Tunic on; the vial alone was not enough). Reforge says so and stops.
+      starting Dynamis, then talking to Sagheera with the Tunic on; the vial alone was not enough).
+      Also 2026-12-28 for an Azimuth Hood without its Vagary boss beaten. Reforge says so and stops.
 
 Aurix's menus (2026-10-28, Bagua Mitaines +1 -> +2). He is a "???", so he is found by id, not name.
   3007 talked to when he has nothing finished: "do ya wanna see the list?". Param 1 is 0 when he holds nothing
@@ -115,8 +116,14 @@ local M_STORED = 401 -- she stored the tales instead of taking the piece: not un
 local M_UNLOCK = {
     artifact = "Artifact needs Promathia 7-5 done, then talk to Sagheera and pick 'Just wanted to chat'.",
     relic = 'Relic needs Dynamis started and Promathia 3-5 done, then talk to Sagheera while wearing a relic piece (take it off again after).',
-    empyrean = "Empyrean +1 needs the title from that slot's Vagary boss.",
 }
+local function unlock_text(p)
+    if p.kind == 'empyrean' and p.tier == 0 then
+        return string.format('Empyrean +1 %s needs The Truth Beckons done and %s beaten in Vagary.',
+            p.slot, upgrades.empyrean1.boss[p.slot])
+    end
+    return M_UNLOCK[p.kind] or ''
+end
 local M_COLLECT = {[393] = true, [386] = true} -- 393 for Relic (Bagua), 386 for Empyrean (Chasseur's)
 local M_OPTION = 0 -- every Monisette conversation Reforge answers ends with 0
 -- Aurix
@@ -774,7 +781,7 @@ local function decide_monisette(t, menu, params)
         if menu == M_STORED then
             local p = ctx.classify(e.piece)
             return nil, nil, string.format("Monisette didn't take %s: she stored the Rem's Tales instead, and you keep "
-                .. "the rest. This character probably hasn't unlocked it. %s", piece_name(e), p and M_UNLOCK[p.kind] or '')
+                .. "the rest. This character probably hasn't unlocked it. %s", piece_name(e), p and unlock_text(p) or '')
         end
         if menu ~= M_TRADE then
             return nil, string.format('Monisette replied with menu %d offering %s for %s; expected menu %d.',
